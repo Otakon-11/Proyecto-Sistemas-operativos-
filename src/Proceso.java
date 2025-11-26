@@ -3,13 +3,12 @@ public class Proceso extends Thread {
     private int tiempoTotal;
     private int tiempoRestante;
     private int prioridad;
-    private int tamanoMemoria; // [NUEVO]
+    private int tamanoMemoria; 
     private String estado;
 
     private final Object candado = new Object();
     private boolean pausado = true;
 
-    // [MODIFICADO] Constructor recibe tamanoMemoria
     public Proceso(int id, int tiempoTotal, int prioridad, int tamanoMemoria) {
         this.id = id;
         this.tiempoTotal = tiempoTotal;
@@ -64,6 +63,6 @@ public class Proceso extends Thread {
     public int getIdProceso() { return id; }
     public String getEstado() { return estado; }
     public int getTiempoRestante() { return tiempoRestante; }
-    public int getTamanoMemoria() { return tamanoMemoria; } // [NUEVO]
+    public int getTamanoMemoria() { return tamanoMemoria; } 
     public boolean isTerminado() { return tiempoRestante == 0; }
 }

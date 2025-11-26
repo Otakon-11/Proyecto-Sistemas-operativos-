@@ -7,7 +7,6 @@ public class Planificador {
     private final List<Proceso> colaListos = new ArrayList<>();
     private final Proceso[] cpus = new Proceso[2];
 
-    // Agregar desde GUI
     public void agregarProceso(Proceso p) {
         p.start();
 
@@ -18,7 +17,6 @@ public class Planificador {
             }
         }
 
-        // Comparar prioridad contra ejecutándose
         for (int i = 0; i < 2; i++) {
             if (p.getPrioridad() < cpus[i].getPrioridad()) {
                 Proceso expulsado = cpus[i];
@@ -30,7 +28,6 @@ public class Planificador {
             }
         }
 
-        // sino → va a listos
         colaListos.add(p);
         ordenarCola();
     }
@@ -46,7 +43,6 @@ public class Planificador {
 
     public Proceso getCpu(int i) { return cpus[i]; }
 
-    // Se llama cada ciclo desde el timer de la GUI
     public void revisarProcesosTerminados() {
         for (int i = 0; i < 2; i++) {
             if (cpus[i] != null && cpus[i].isTerminado()) {
